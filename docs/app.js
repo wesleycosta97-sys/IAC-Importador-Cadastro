@@ -52,7 +52,7 @@
 
   // ---------------- Processamento do desenho ----------------
   function processar(base) {
-    const src = base || clone(D.estrutura);
+    const src = base || clone(S.base || D.estrutura);
     S.seq = 230970;
     S.rows = src.map((r) => Object.assign({ escopo: true, etc: "", validado: false, manual: {}, codMode: "auto" }, r));
     // RN02: peça (PI) feita de uma única matéria-prima → MP com desenho "--" e posição 001
@@ -129,7 +129,7 @@
       r.off = !inScope(r);
       if (r.off) { r.e = e; r.w = w; r.info = ["Fora de escopo – não será importado (RN14)"]; return; }
       const isRoot = !r.pai;
-      if (!r.codigo) e.push("Código obrigatório ausente");
+      if (!r.codigo) e.push(r.emb === "IC" ? "Item comercial sem código do AX na lista de materiais: use \"Vincular código\" (RF20)" : "Código obrigatório ausente");
       if (!isRoot) {
         if (!r.desenho) e.push("Desenho obrigatório (RN02)");
         if (!r.posicao) e.push("Posição obrigatória (RN02)");
@@ -163,6 +163,8 @@
       if (r.rn02) info.push(`MP única de peça: desenho "--" / posição 001 (RN02)`);
       if (r.etc) info.push(`ETC vinculada – linha tratada como IC (RF14)`);
       if (r.substituido) info.push(`Substituído: ${r.substituido}`);
+      if (r.nota) info.push(r.nota);
+      if (r.folha && S.base) info.push(`Lido do PDF, folha ${r.folha}`);
       r.e = e; r.w = w; r.info = info;
     });
   }
@@ -404,7 +406,7 @@
 
   // RN21 – nova versão de BOM: pergunta em cascata
   async function novaVersao() {
-    const base = clone(D.estrutura);
+    const base = clone(S.base || D.estrutura);
     const yes = await modal("Nova versão de BOM (RN21)", `<p>Deseja copiar a BOM da versão anterior de <b>${ROOT_EXISTING}</b>?</p>`,
       [{ label: "Não", value: false }, { label: "Sim", cls: "primary", value: true }]);
     let rows;
@@ -565,7 +567,89 @@
     $$(".tabpane").forEach((p) => p.classList.toggle("active", p.id === "tab-" + t.dataset.tab));
   }));
 
+  // ---------------- Importação do desenho em PDF ----------------
+  const SAMPLE = { key: "exemplo", label: "72054701 – VAZADOR 1 PARTE CURVA (exemplo)", text: "Desenho de exemplo 72054701 – Vazador 1 parte curva (dados ilustrativos, sem conexão com o AX)." };
+  const lists = [SAMPLE];
+  let pdfLib = null;
+
+  function loadScript(src) {
+    return new Promise((ok, fail) => { const el = document.createElement("script"); el.src = src; el.onload = ok; el.onerror = () => fail(new Error("Não foi possível carregar " + src)); document.head.appendChild(el); });
+  }
+  async function getPdfLib() {
+    if (pdfLib) return pdfLib;
+    if (!window.pdfjsLib) await loadScript("vendor/pdfjs/pdf.min.js");
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdfjs/pdf.worker.min.js";
+    return (pdfLib = window.pdfjsLib);
+  }
+
+  function renderLists(sel) {
+    $("#c-lista").innerHTML = lists.map((l) => `<option value="${esc(l.key)}" ${l.key === sel ? "selected" : ""}>${esc(l.label)}</option>`).join("");
+  }
+
+  function useList(key) {
+    const l = lists.find((x) => x.key === key) || SAMPLE;
+    S.base = l.rows ? clone(l.rows) : null;
+    S.lista = l;
+    $("#proto-sub").textContent = l.text;
+    $("#pdf-status").innerHTML = l.status || `Usando o <b>desenho de exemplo</b>. Para testar com um desenho seu, escolha o PDF.`;
+    $("#b-lido").hidden = !l.pdf;
+    renderLists(l.key);
+    S.ctx.bom === "nova" ? novaVersao() : processar();
+  }
+
+  async function importPdf(file) {
+    if (!file) return;
+    const st = $("#pdf-status");
+    if (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf") { st.innerHTML = `<span class="c-red">✖ ${esc(file.name)} não é um PDF.</span>`; return; }
+    st.innerHTML = `Lendo <b>${esc(file.name)}</b>…`;
+    try {
+      const lib = await getPdfLib();
+      const data = new Uint8Array(await file.arrayBuffer());
+      const pdf = await IacPdf.readPdf(lib, data);
+      const folhas = pdf.sheets.filter((x) => x.hasList).map((x) => x.sheet || x.page).join(", ");
+      if (!pdf.rows.length) {
+        const motivo = pdf.textChars < 50
+          ? "o PDF não tem texto (parece escaneado ou é uma imagem). Seria preciso OCR, que não está no escopo."
+          : "não achei a lista de materiais com texto selecionável (cabeçalho POS / EMB / DESCRIÇÃO / QT). Em desenhos exportados do AutoCAD com fonte SHX, o texto vira linhas e não pode ser lido. Exporte o PDF com fonte TrueType ou importe pelo Inventor.";
+        st.innerHTML = `<span class="c-red">✖ <b>${esc(file.name)}</b>${pdf.drawing ? ` (desenho ${esc(pdf.drawing)})` : ""}: ${motivo}</span>`;
+        return;
+      }
+      const rows = IacPdf.toStructure(pdf);
+      const key = "pdf:" + (pdf.drawing || file.name) + ":" + Date.now();
+      const dw = pdf.drawing || "sem número";
+      const l = {
+        key, pdf, rows, file: file.name,
+        label: `${dw} – ${pdf.title || file.name} (PDF)`,
+        text: `Desenho ${dw}${pdf.title ? " – " + pdf.title : ""}, lido do PDF ${file.name}. Códigos do AX e bloqueios são simulados.`,
+        status: `<span class="c-ok">✔</span> <b>${esc(file.name)}</b>: desenho <b>${esc(dw)}</b>, ${pdf.pages} folha(s), lista de materiais na folha ${esc(folhas)}, <b>${pdf.rows.length} posição(ões)</b> lida(s) → ${rows.length - 1} linha(s) na estrutura.`
+      };
+      lists.push(l);
+      useList(key);
+    } catch (err) {
+      st.innerHTML = `<span class="c-red">✖ Erro ao ler ${esc(file.name)}: ${esc(err.message || err)}</span>`;
+    }
+  }
+
+  function showRead() {
+    const l = S.lista; if (!l || !l.pdf) return;
+    const cols = ["pos", "emb", "desc", "qt", "dim", "des", "cod", "sheet"];
+    const head = ["POS.", "EMB.", "DESCRIÇÃO", "QT", "DIMENSÕES", "NÚM/DES", "CÓDIGO", "Folha"];
+    modal(`Lido do PDF – ${l.pdf.drawing || l.file}`,
+      `<p>Título: <b>${esc(l.pdf.title || "—")}</b>. Confira se a leitura bate com a lista de materiais do desenho.</p>
+       <div class="scroll"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${l.pdf.rows
+        .map((r) => `<tr>${cols.map((c) => `<td>${esc(r[c] || "")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+  }
+
+  $("#c-lista").onchange = (e) => useList(e.target.value);
+  $("#c-pdf").onchange = (e) => { importPdf(e.target.files[0]); e.target.value = ""; };
+  $("#b-lido").onclick = showRead;
+  const dz = $("#dropzone");
+  ["dragenter", "dragover"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add("over"); }));
+  ["dragleave", "drop"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove("over"); }));
+  dz.addEventListener("drop", (e) => importPdf(e.dataTransfer.files[0]));
+
   // ---------------- Init ----------------
+  renderLists(SAMPLE.key);
   renderCtx();
   renderPar();
   processar();

@@ -225,3 +225,13 @@ footer { padding: 28px 0; color: var(--muted); font-size: 13px; }
 .modal-box .scroll td, .modal-box .scroll th { white-space: nowrap; }
 .ctx label, .ctx select { min-width: 0; max-width: 100%; }
 @media (max-width: 600px) { .ctx label:not(.chk) { flex: 1 1 100%; } .proto-head h1 { font-size: 26px; } }
+
+/* Importação do desenho (PDF) */
+.dropzone { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; border: 2px dashed #b9c6d6; background: #f7fafd; margin-bottom: 12px; }
+.dropzone.over { border-color: var(--accent, #1f6feb); background: #eaf2ff; }
+.dz-text { display: flex; flex-direction: column; gap: 4px; flex: 1 1 380px; min-width: 0; }
+.dz-text b { font-size: 15px; }
+.dz-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn.file { position: relative; overflow: hidden; cursor: pointer; }
+.btn.file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
+#pdf-status .c-red { color: #b42318; } #pdf-status .c-ok { color: #067647; }

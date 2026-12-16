@@ -27,9 +27,10 @@
     <div class="proto-head">
       <div>
         <h1>Protótipo do IAC</h1>
-        <p class="muted">Desenho 72054701 – Vazador 1 parte curva (dados ilustrativos, sem conexão com o AX). Corrija as linhas em vermelho e gere a planilha do DMF.</p>
+        <p class="muted"><span id="proto-sub">Desenho de exemplo 72054701 – Vazador 1 parte curva (dados ilustrativos, sem conexão com o AX).</span> Corrija as linhas em vermelho e gere a planilha do DMF.</p>
       </div>
       <ol class="mini-steps">
+        <li>Escolha o <b>PDF do desenho</b> (ou use o exemplo)</li>
         <li>Escolha depósito, modelo e situação da BOM</li>
         <li>Resolva as linhas <span class="pill red">vermelhas</span></li>
         <li>Valide os alertas <span class="pill yellow">amarelos</span></li>
@@ -43,9 +44,20 @@
     </div>
 
     <div class="tabpane active" id="tab-imp">
+      <div class="panel dropzone" id="dropzone">
+        <div class="dz-text">
+          <b>Desenho a importar</b>
+          <span id="pdf-status" class="muted">Usando o <b>desenho de exemplo</b>. Para testar com um desenho seu, escolha o PDF.</span>
+          <small class="muted">Arraste o PDF para cá ou use o botão. O arquivo é lido no seu navegador e não é enviado a nenhum servidor. Precisa ter texto selecionável (PDF exportado do Inventor).</small>
+        </div>
+        <div class="dz-acts">
+          <label class="btn primary file">📄 Escolher PDF do desenho<input type="file" id="c-pdf" accept=".pdf,application/pdf"></label>
+          <button class="btn" id="b-lido" hidden>Ver o que foi lido</button>
+        </div>
+      </div>
       <div class="panel ctx">
         <label>Lista geradora de códigos
-          <select id="c-lista"><option value="72054701">72054701 – VAZADOR 1 PARTE CURVA (2 folhas)</option></select>
+          <select id="c-lista"></select>
         </label>
         <label>Depósito do item pai <select id="c-dep"></select></label>
         <label>Modelo de item <select id="c-modelo"></select></label>
@@ -128,6 +140,7 @@
 
 <script src="data.js"></script>
 <script src="xlsx.js"></script>
+<script src="pdfimport.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
