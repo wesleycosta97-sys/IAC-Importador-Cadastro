@@ -451,33 +451,55 @@
     exportar(act);
   };
 
-  function exportar(act) {
-    const itens = act.filter((r) => needs03(r) && !r.reuso).map((r) => ({
-      codigo: r.codigo, nome: r.descricao, modelo: S.ctx.modelo, grupo: S.ctx.grupo, deposito: r.deposito, triangulacao: S.ctx.triang ? "Sim" : "Não"
-    }));
-    const bom = act.filter((r) => r.pai).map((r) => {
-      const p = byId(r.pai);
-      return { pai: p.codigo, item: r.codigo, desenho: r.desenho, posicao: r.posicao, deposito: r.deposito, op: r.op, concluir: r.concluir, tipoLinha: r.tipoLinha,
-        unidade: r.unidade, qtd: r.qtd, largura: r.largura ?? "", comprimento: r.comprimento ?? "", sucata: r.sucata ?? "", etc: r.etc };
+  // Mesmas colunas do add-in (Iac.Core.Export.DmfExporter)
+  const COLS_ITENS = ["ItemId", "Name", "NameAlias", "ModelGroupId", "ItemGroupId", "InventLocationId", "Drawing", "Position", "Triangulation"];
+  const COLS_BOM = ["BOMItemId", "LineNum", "ItemId", "Drawing", "Position", "InventLocationId", "OprNum", "EndSchedConsump", "BOMType", "UnitId", "BOMQty", "Width", "Depth", "ScrapVar", "ETC"];
+  const num = (v) => (v === null || v === undefined || v === "" || isNaN(Number(v)) ? "" : Math.round(Number(v) * 1e6) / 1e6);
+
+  function dmfRows(act) {
+    const itens = act.filter((r) => needs03(r) && !r.reuso).map((r) => [
+      r.codigo, r.descricao, r.descricao.slice(0, 20), S.ctx.modelo, S.ctx.grupo, r.deposito, r.desenho, r.posicao, S.ctx.triang ? "Sim" : "Não"
+    ]);
+    const bom = [];
+    const pais = [];
+    act.filter((r) => r.pai).forEach((r) => { if (!pais.includes(r.pai)) pais.push(r.pai); });
+    pais.forEach((pid) => {
+      const p = byId(pid);
+      act.filter((r) => r.pai === pid).forEach((r, i) => bom.push([
+        p.codigo, i + 1, r.codigo, r.desenho, r.posicao, r.deposito, num(r.op), r.concluir || "", r.tipoLinha || "",
+        r.unidade, num(qtdAX(r)), num(r.largura), num(r.comprimento), num(r.sucata), r.etc || ""
+      ]));
     });
-    const tbl = (rows) => rows.length ? `<table><thead><tr>${Object.keys(rows[0]).map((k) => `<th>${k}</th>`).join("")}</tr></thead><tbody>${rows.map((x) => `<tr>${Object.values(x).map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>` : "<p class='muted'>Nenhum.</p>";
-    modal("Estrutura pronta para o AX", `
-      <p class="ok-big">✔ Validações concluídas – nenhuma inconsistência impeditiva.</p>
-      <p>Na versão real, o IAC valida no AX se todos os códigos existem e estão ativos (RF01) e envia os dados. Prévia dos arquivos:</p>
-      <h4>Itens novos (grupo ${esc(S.ctx.grupo)})</h4>${tbl(itens)}
-      <h4>Linhas de BOM</h4><div style="overflow:auto">${tbl(bom)}</div>`,
-      [{ label: "Baixar itens (CSV)", value: () => { csv("iac_itens.csv", itens); return KEEP; } },
-       { label: "Baixar BOM (CSV)", value: () => { csv("iac_bom.csv", bom); return KEEP; } },
-       { label: "Fechar", cls: "primary", value: null }]);
+    return { itens, bom };
   }
 
-  function csv(name, rows) {
-    if (!rows.length) return;
-    const head = Object.keys(rows[0]);
-    const txt = [head.join(";"), ...rows.map((r) => head.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(";"))].join("\r\n");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob(["﻿" + txt], { type: "text/csv;charset=utf-8" }));
-    a.download = name; a.click();
+  function stamp() {
+    const d = new Date(), z = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}`;
+  }
+
+  function exportar(act) {
+    const { itens, bom } = dmfRows(act);
+    const desenho = byId("r").desenho, st = stamp();
+    const files = {
+      unica: () => IacXlsx.download(`IAC_DMF_${desenho}_${st}.xlsx`, IacXlsx.build([{ name: "Itens", rows: [COLS_ITENS, ...itens] }, { name: "BOM", rows: [COLS_BOM, ...bom] }])),
+      itens: () => IacXlsx.download(`IAC_Itens_${desenho}_${st}.xlsx`, IacXlsx.build([{ name: "Itens", rows: [COLS_ITENS, ...itens] }])),
+      bom: () => IacXlsx.download(`IAC_BOM_${desenho}_${st}.xlsx`, IacXlsx.build([{ name: "BOM", rows: [COLS_BOM, ...bom] }]))
+    };
+    files.unica();
+    const tbl = (head, rows) => rows.length
+      ? `<div class="scroll"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((x) => `<tr>${x.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+      : "<p class='muted'>Nenhum item novo – todos os códigos 03 foram reaproveitados do AX.</p>";
+    modal("Planilha gerada ✔", `
+      <p class="ok-big">Validações concluídas – nenhuma inconsistência impeditiva.</p>
+      <p>O arquivo <b>IAC_DMF_${esc(desenho)}_${st}.xlsx</b> foi baixado, com as abas <b>Itens</b> (${itens.length} item(ns) novo(s)) e <b>BOM</b> (${bom.length} linha(s)).
+        As colunas são as mesmas que o add-in gera para o DMF. No AX, importe primeiro os itens e depois a BOM.</p>
+      <h4>Itens novos (grupo ${esc(S.ctx.grupo)})</h4>${tbl(COLS_ITENS, itens)}
+      <h4>Linhas de BOM</h4>${tbl(COLS_BOM, bom)}`,
+      [{ label: "Baixar de novo", value: () => { files.unica(); return KEEP; } },
+       { label: "Só itens (.xlsx)", value: () => { files.itens(); return KEEP; } },
+       { label: "Só BOM (.xlsx)", value: () => { files.bom(); return KEEP; } },
+       { label: "Fechar", cls: "primary", value: null }]);
   }
 
   // ---------------- Parametrização (RF01) ----------------
@@ -543,21 +565,8 @@
     $$(".tabpane").forEach((p) => p.classList.toggle("active", p.id === "tab-" + t.dataset.tab));
   }));
 
-  // ---------------- Requisitos ----------------
-  let filt = "all";
-  function renderReqs() {
-    const q = ($("#q").value || "").toUpperCase();
-    const list = window.IAC_REQS.filter((r) => (filt === "all" || r.tipo === filt || (filt === "bom" && r.bom)) &&
-      (!q || (r.id + " " + r.titulo + " " + r.resumo + " " + r.tags.join(" ")).toUpperCase().includes(q)));
-    $("#reqs").innerHTML = list.map((r) => `<div class="req ${r.tipo === "RN" ? "rn" : ""}"><div class="hd"><span class="id">${r.id}</span><h4>${esc(r.titulo)}</h4></div>
-      <p>${esc(r.resumo)}</p><div class="tg">${r.bom ? `<span class="bom">só item novo / nova versão BOM</span>` : ""}${r.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div></div>`).join("") || `<p class="muted">Nada encontrado.</p>`;
-  }
-  $("#q").oninput = renderReqs;
-  $$("#seg button").forEach((b) => (b.onclick = () => { filt = b.dataset.f; $$("#seg button").forEach((x) => x.classList.toggle("on", x === b)); renderReqs(); }));
-
   // ---------------- Init ----------------
   renderCtx();
   renderPar();
-  renderReqs();
   processar();
 })();

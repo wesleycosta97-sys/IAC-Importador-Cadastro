@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo do IAC – Importador de Cadastro</title>
+<meta name="claude:search" content="Protótipo navegável de um importador de cadastro de estruturas de produto. Mostra uma grade de BOM com linhas em vermelho e amarelo, permite corrigir códigos, chapas e campos obrigatórios, ajustar a parametrização e gerar uma planilha Excel para importação no ERP.">
+<meta name="description" content="Protótipo interativo do Importador de Cadastro (IAC): valida a estrutura e gera a planilha Excel do DMF.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html"><span class="logo">IAC</span> Importador de Cadastro</a>
+    <nav>
+      <a href="index.html">← Apresentação</a>
+      <a href="index.html#solucao">Solução</a>
+      <a href="index.html#requisitos">Requisitos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="simulador" class="proto">
+  <div class="wrap">
+    <div class="proto-head">
+      <div>
+        <h1>Protótipo do IAC</h1>
+        <p class="muted">Desenho 72054701 – Vazador 1 parte curva (dados ilustrativos, sem conexão com o AX). Corrija as linhas em vermelho e gere a planilha do DMF.</p>
+      </div>
+      <ol class="mini-steps">
+        <li>Escolha depósito, modelo e situação da BOM</li>
+        <li>Resolva as linhas <span class="pill red">vermelhas</span></li>
+        <li>Valide os alertas <span class="pill yellow">amarelos</span></li>
+        <li>Clique em <b>Gerar planilha DMF</b></li>
+      </ol>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="imp" role="tab">Importação</button>
+      <button class="tab" data-tab="par" role="tab">Parametrização (RF01)</button>
+    </div>
+
+    <div class="tabpane active" id="tab-imp">
+      <div class="panel ctx">
+        <label>Lista geradora de códigos
+          <select id="c-lista"><option value="72054701">72054701 – VAZADOR 1 PARTE CURVA (2 folhas)</option></select>
+        </label>
+        <label>Depósito do item pai <select id="c-dep"></select></label>
+        <label>Modelo de item <select id="c-modelo"></select></label>
+        <label>Grupo de itens <select id="c-grupo"></select></label>
+        <label>Situação da BOM (RN21)
+          <select id="c-bom">
+            <option value="novo">Item novo</option>
+            <option value="nova">Nova versão de BOM</option>
+            <option value="existente">Versão de BOM existente</option>
+          </select>
+        </label>
+        <label class="chk"><input type="checkbox" id="c-triang"> Triangulação (RF16)</label>
+      </div>
+
+      <div id="bom-banner" class="banner hidden"></div>
+
+      <div class="toolbar">
+        <button class="btn" id="b-proc">↻ Reprocessar desenho</button>
+        <button class="btn" id="b-nivel">+ Nível (RF03)</button>
+        <button class="btn" id="b-mo">+ Mão de obra (RF04)</button>
+        <span class="spacer"></span>
+        <div class="counters" id="counters"></div>
+        <button class="btn primary" id="b-exp">Gerar planilha DMF ▸</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="grid" id="grid">
+          <thead>
+            <tr>
+              <th>Item</th><th>EMB</th><th>Código</th><th>Descrição (RF02)</th><th>Desenho</th><th>Pos.</th>
+              <th>Depósito</th><th>Op.</th><th>Concluir</th><th>Tipo de linha</th><th>Un.</th>
+              <th>Larg.</th><th>Comp.</th><th>Qtd</th><th>Sucata</th><th>ETC (RF14)</th><th title="Importar (RF15)">Escopo</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="legend">
+        <span><i class="sw red"></i> Inconsistência impeditiva – bloqueia a exportação (RN10)</span>
+        <span><i class="sw yellow"></i> Alerta – exporta após validação do usuário (RN11)</span>
+        <span><i class="sw blue"></i> Código existente reutilizado (RF13 / RN20)</span>
+        <span><i class="sw grey"></i> Fora de escopo – não importado (RN14)</span>
+      </div>
+
+      <details class="tips">
+        <summary>O que testar no protótipo</summary>
+        <ul>
+          <li><b>FUNIL 001</b> já tem código no AX para o mesmo desenho/posição → reutilizado (RF13). Teste <em>Gerar novo</em>.</li>
+          <li><b>Porca 005</b> usa código bloqueado no AX → <em>Substituir</em> (RF11 / RN09).</li>
+          <li><b>Chapa 1.2</b> tem 31,75 mm (> 25 mm) → <em>Selecionar chapa</em> existente ou criar nova (RF19 / RN17).</li>
+          <li><b>Cantoneira</b> sem comprimento em unidade mm → campo obrigatório (RF09). Digite o comprimento.</li>
+          <li><b>Reforço 1.3</b> está vinculado ao código T0211553, que é o próprio FUNIL pai → recircularidade (RF10). Use <em>Vincular código</em> ou <em>Criar código 03</em>.</li>
+          <li><b>Barra Ø4"</b> não recebe sucata (≥ 3"), a <b>Ø1.1/2"</b> recebe 10% (RF12 / RN06). Mude o diâmetro limite na parametrização.</li>
+          <li>Troque o <b>depósito do item pai</b> e veja operação, "Concluir" e tipo de linha recalculados (matriz da RN02).</li>
+          <li>Escolha <b>Versão de BOM existente</b>: a estrutura fica somente leitura. <b>Nova versão</b> pergunta se copia a BOM, nível a nível (RN21).</li>
+          <li>Preencha um <b>ETC</b> em uma linha: ela passa a ser tratada como IC (RF14).</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="tabpane" id="tab-par">
+      <p class="muted">Código e descrição vêm do AX e não são editáveis. O IAC só controla <b>Habilitado</b> (se o registro aparece nas listas de seleção). Novos registros trazidos por <b>Atualizar</b> entram como não habilitados.</p>
+      <div class="par-grid" id="par-grid"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Importador de Cadastro (IAC) · Projeto 32430 · Protótipo – dados ilustrativos, sem conexão com o AX. A planilha gerada usa as mesmas colunas do add-in.</div>
+</footer>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <h3 id="m-title"></h3>
+    <div id="m-body"></div>
+    <div class="modal-actions" id="m-actions"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="xlsx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

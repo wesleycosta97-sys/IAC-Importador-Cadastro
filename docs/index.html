@@ -17,7 +17,7 @@
       <a href="#problema">Contexto</a>
       <a href="#fluxo">Fluxo</a>
       <a href="#solucao">Solução</a>
-      <a href="#simulador">Protótipo</a>
+      <a href="prototipo.html">Protótipo</a>
       <a href="#requisitos">Requisitos</a>
       <a href="#proximos">Próximos passos</a>
     </nav>
@@ -33,7 +33,7 @@
       Autodesk Inventor, em C#, que lê o desenho, aplica as regras de cadastro do PCP e gera as planilhas
       do DMF para o Microsoft Dynamics AX 2012. A exportação é bloqueada enquanto houver inconsistência.</p>
     <div class="hero-cta">
-      <a class="btn primary" href="#simulador">Testar o protótipo</a>
+      <a class="btn primary" href="prototipo.html">Abrir o protótipo</a>
       <a class="btn ghost" href="#solucao">Ver o que já está pronto</a>
     </div>
     <div class="stats">
@@ -157,84 +157,21 @@
   </div>
 </section>
 
-<section id="simulador" class="band">
+<section id="prototipo" class="band">
   <div class="wrap">
-    <h2>Protótipo interativo</h2>
-    <p class="muted">Simulação no navegador com dados ilustrativos da especificação (desenho 72054701 – Vazador 1 parte curva).
-      Nenhuma conexão com o AX: serve para validar o comportamento esperado das regras.</p>
-
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-tab="imp" role="tab">Importação</button>
-      <button class="tab" data-tab="par" role="tab">Parametrização (RF01)</button>
-    </div>
-
-    <div class="tabpane active" id="tab-imp">
-      <div class="panel ctx">
-        <label>Lista geradora de códigos
-          <select id="c-lista"><option value="72054701">72054701 – VAZADOR 1 PARTE CURVA (2 folhas)</option></select>
-        </label>
-        <label>Depósito do item pai <select id="c-dep"></select></label>
-        <label>Modelo de item <select id="c-modelo"></select></label>
-        <label>Grupo de itens <select id="c-grupo"></select></label>
-        <label>Situação da BOM (RN21)
-          <select id="c-bom">
-            <option value="novo">Item novo</option>
-            <option value="nova">Nova versão de BOM</option>
-            <option value="existente">Versão de BOM existente</option>
-          </select>
-        </label>
-        <label class="chk"><input type="checkbox" id="c-triang"> Triangulação (RF16)</label>
+    <div class="teaser">
+      <div>
+        <h2>Protótipo interativo</h2>
+        <p>Teste as regras do IAC no navegador com o desenho 72054701 (Vazador). A grade mostra as linhas em vermelho e amarelo; você corrige código bloqueado, chapa acima de 25 mm, campo faltando e recircularidade, e no final <b>baixa a planilha Excel do DMF</b>, com as mesmas colunas que o add-in vai gerar.</p>
+        <a class="btn primary" href="prototipo.html">Abrir o protótipo ▸</a>
       </div>
-
-      <div id="bom-banner" class="banner hidden"></div>
-
-      <div class="toolbar">
-        <button class="btn" id="b-proc">↻ Reprocessar desenho</button>
-        <button class="btn" id="b-nivel">+ Nível (RF03)</button>
-        <button class="btn" id="b-mo">+ Mão de obra (RF04)</button>
-        <span class="spacer"></span>
-        <div class="counters" id="counters"></div>
-        <button class="btn primary" id="b-exp">Exportar para o AX ▸</button>
-      </div>
-
-      <div class="table-wrap">
-        <table class="grid" id="grid">
-          <thead>
-            <tr>
-              <th>Item</th><th>EMB</th><th>Código</th><th>Descrição (RF02)</th><th>Desenho</th><th>Pos.</th>
-              <th>Depósito</th><th>Op.</th><th>Concluir</th><th>Tipo de linha</th><th>Un.</th>
-              <th>Larg.</th><th>Comp.</th><th>Qtd</th><th>Sucata</th><th>ETC (RF14)</th><th title="Importar (RF15)">Escopo</th><th>Status</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <div class="legend">
-        <span><i class="sw red"></i> Inconsistência impeditiva – bloqueia a exportação (RN10)</span>
-        <span><i class="sw yellow"></i> Alerta – exporta após validação do usuário (RN11)</span>
-        <span><i class="sw blue"></i> Código existente reutilizado (RF13 / RN20)</span>
-        <span><i class="sw grey"></i> Fora de escopo – não importado (RN14)</span>
-      </div>
-
-      <details class="tips">
-        <summary>O que testar no protótipo</summary>
-        <ul>
-          <li><b>FUNIL 001</b> já tem código no AX para o mesmo desenho/posição → reutilizado (RF13). Teste <em>Gerar novo</em>.</li>
-          <li><b>Porca 005</b> usa código bloqueado no AX → <em>Substituir</em> (RF11 / RN09).</li>
-          <li><b>Chapa 1.2</b> tem 31,75 mm (> 25 mm) → <em>Selecionar chapa</em> existente ou criar nova (RF19 / RN17).</li>
-          <li><b>Cantoneira</b> sem comprimento em unidade mm → campo obrigatório (RF09). Digite o comprimento.</li>
-          <li><b>Reforço 1.3</b> está vinculado ao código T0211553, que é o próprio FUNIL pai → recircularidade (RF10). Use <em>Vincular código</em> ou <em>Criar código 03</em>.</li>
-          <li><b>Barra Ø4"</b> não recebe sucata (≥ 3"), a <b>Ø1.1/2"</b> recebe 10% (RF12 / RN06). Mude o diâmetro limite na parametrização.</li>
-          <li>Troque o <b>depósito do item pai</b> e veja operação, "Concluir" e tipo de linha recalculados (matriz da RN02).</li>
-          <li>Escolha <b>Versão de BOM existente</b>: a estrutura fica somente leitura. <b>Nova versão</b> pergunta se copia a BOM, nível a nível (RN21).</li>
-          <li>Preencha um <b>ETC</b> em uma linha: ela passa a ser tratada como IC (RF14).</li>
-        </ul>
-      </details>
-    </div>
-
-    <div class="tabpane" id="tab-par">
-      <p class="muted">Código e descrição vêm do AX e não são editáveis. O IAC só controla <b>Habilitado</b> (se o registro aparece nas listas de seleção). Novos registros trazidos por <b>Atualizar</b> entram como não habilitados.</p>
-      <div class="par-grid" id="par-grid"></div>
+      <ul class="teaser-list">
+        <li><span class="pill red">vermelho</span> bloqueia a exportação</li>
+        <li><span class="pill yellow">amarelo</span> exporta após validação</li>
+        <li>Parametrização: depósitos, sucata, matriz × operação</li>
+        <li>Nova versão de BOM com cópia em cascata</li>
+        <li>Planilha .xlsx com abas Itens e BOM</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -301,15 +238,7 @@
   <div class="wrap">Importador de Cadastro (IAC) · Projeto 32430 · Protótipo de apresentação – dados ilustrativos, sem conexão com o AX.</div>
 </footer>
 
-<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
-  <div class="modal-box">
-    <h3 id="m-title"></h3>
-    <div id="m-body"></div>
-    <div class="modal-actions" id="m-actions"></div>
-  </div>
-</div>
-
 <script src="data.js"></script>
-<script src="app.js"></script>
+<script src="reqs.js"></script>
 </body>
 </html>
