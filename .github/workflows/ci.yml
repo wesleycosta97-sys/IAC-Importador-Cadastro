@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build (Core, CLI, testes e add-in contra o stub do Inventor)
+        run: dotnet build IacImportador.sln -c Release
+      - name: Testes
+        run: dotnet test tests/Iac.Core.Tests -c Release --no-build
+      - name: Exemplo pela CLI (deve bloquear a exportação – código de saída 3)
+        run: |
+          set +e
+          dotnet run --project src/Iac.Cli -c Release --no-build -- processar \
+            --estrutura samples/estrutura_72054701.csv --ax samples/itens_ax.csv \
+            --deposito E01 --modelo "03-PROD PROCESSO-COMP ACO" --bom nova --codigo-pai T0211556
+          test $? -eq 3

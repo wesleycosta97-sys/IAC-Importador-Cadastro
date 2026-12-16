@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <Company>PCP</Company>
+    <Product>IAC - Importador de Cadastro</Product>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+</Project>

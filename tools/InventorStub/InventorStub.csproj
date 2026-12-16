@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Somente para compilar o add-in sem o Inventor instalado (CI). Não distribuir. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <AssemblyName>Autodesk.Inventor.Interop</AssemblyName>
+    <RootNamespace>Inventor</RootNamespace>
+  </PropertyGroup>
+</Project>

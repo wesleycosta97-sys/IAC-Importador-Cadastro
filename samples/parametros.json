@@ -1,0 +1,647 @@
+﻿{
+  "Warehouses": [
+    {
+      "Code": "A01",
+      "Description": "ALMOXARIFADO CENTRAL",
+      "Enabled": true
+    },
+    {
+      "Code": "A02",
+      "Description": "MATERIAL DE CONSUMO",
+      "Enabled": false
+    },
+    {
+      "Code": "A03",
+      "Description": "ITENS MEGA-ESTOQUE ESTRATÉGICO",
+      "Enabled": false
+    },
+    {
+      "Code": "A05",
+      "Description": "PATRIMONIO/IMOBLIZADOS",
+      "Enabled": false
+    },
+    {
+      "Code": "A07",
+      "Description": "BRINDES/BONIFICAÇÃO/DOAÇÃO/TESTE DESTRUTIVO",
+      "Enabled": false
+    },
+    {
+      "Code": "A99",
+      "Description": "ITENS NÃO CONFORMES IMPROPRIOS PARA USO",
+      "Enabled": false
+    },
+    {
+      "Code": "CA1",
+      "Description": "PEÇAS CALDEIRARIA",
+      "Enabled": true
+    },
+    {
+      "Code": "CA2",
+      "Description": "KANBAN FIXADORES MPL'S",
+      "Enabled": true
+    },
+    {
+      "Code": "CD1",
+      "Description": "PECAS CALDEIRARIA",
+      "Enabled": true
+    },
+    {
+      "Code": "CD2",
+      "Description": "ENTRADA DA PINTURA",
+      "Enabled": true
+    },
+    {
+      "Code": "CD3",
+      "Description": "ITENS LIBERADOS P/ ESTOQUE UN_SC",
+      "Enabled": true
+    },
+    {
+      "Code": "CD4",
+      "Description": "ITENS SEMIACABADOS UN_PSP",
+      "Enabled": true
+    },
+    {
+      "Code": "E01",
+      "Description": "EXPEDICAO-PRODUCAO",
+      "Enabled": true
+    },
+    {
+      "Code": "E02",
+      "Description": "EXPEDICAO-ITENS DE CONSUMO",
+      "Enabled": true
+    },
+    {
+      "Code": "E03",
+      "Description": "ITENS SECADORES",
+      "Enabled": true
+    },
+    {
+      "Code": "EXPO",
+      "Description": "DISPOSICAO",
+      "Enabled": false
+    },
+    {
+      "Code": "MT1",
+      "Description": "MONTAGEM",
+      "Enabled": true
+    },
+    {
+      "Code": "P04",
+      "Description": "MATÉRIA-PRIMA PRODUÇÃO",
+      "Enabled": true
+    },
+    {
+      "Code": "S01",
+      "Description": "MÃO DE OBRA",
+      "Enabled": true
+    },
+    {
+      "Code": "TR1",
+      "Description": "TRIANGULAÇAO E INDUSTRIALIZAÇÃO",
+      "Enabled": true
+    },
+    {
+      "Code": "TR1_MG",
+      "Description": "TRIANGULAÇAO E INDUSTRIALIZAÇÃO",
+      "Enabled": true
+    }
+  ],
+  "ItemModels": [
+    {
+      "Code": "00-REVENDA-NOVOS DPS",
+      "Description": null,
+      "Enabled": false
+    },
+    {
+      "Code": "00-REVENDA-USADOS",
+      "Description": null,
+      "Enabled": false
+    },
+    {
+      "Code": "01-MP-CAIXA ROLAMENTO",
+      "Description": null,
+      "Enabled": false
+    },
+    {
+      "Code": "01-MP-CHAPA ACO CONF MEDIDAS",
+      "Description": null,
+      "Enabled": false
+    },
+    {
+      "Code": "01-MP-CHAPAS-PERFIS INTEIROS",
+      "Description": null,
+      "Enabled": false
+    },
+    {
+      "Code": "01-MP-COMP ELETRICOS S/ LOTE",
+      "Description": null,
+      "Enabled": false
+    },
+    {
+      "Code": "01-MP-COMP ESPEC CONF DES MPL",
+      "Description": null,
+      "Enabled": false
+    },
+    {
+      "Code": "01-MP-COMP MEC EM UN S/ LOTE",
+      "Description": null,
+      "Enabled": false
+    },
+    {
+      "Code": "01-MP-ESTRUTURAS METALICAS",
+      "Description": null,
+      "Enabled": false
+    },
+    {
+      "Code": "01-MP-FIXADORES ESTRUTURAIS C/ LOTE",
+      "Description": null,
+      "Enabled": false
+    },
+    {
+      "Code": "01-MP-GRADES METALICAS",
+      "Description": null,
+      "Enabled": false
+    },
+    {
+      "Code": "01-MP-LENCOL BORR CONF MEDIDAS",
+      "Description": null,
+      "Enabled": false
+    },
+    {
+      "Code": "01-MP-MOTORES ELETRICOS",
+      "Description": null,
+      "Enabled": false
+    },
+    {
+      "Code": "01-MP-PAINEIS ELETR ATE 1KV",
+      "Description": null,
+      "Enabled": false
+    },
+    {
+      "Code": "01-MP-TINTAS",
+      "Description": null,
+      "Enabled": false
+    },
+    {
+      "Code": "02-EMBALAGEM",
+      "Description": null,
+      "Enabled": false
+    },
+    {
+      "Code": "03-PROD PROCESSO-ALUMINIO",
+      "Description": null,
+      "Enabled": true
+    },
+    {
+      "Code": "03-PROD PROCESSO-BORRACHA",
+      "Description": null,
+      "Enabled": true
+    },
+    {
+      "Code": "03-PROD PROCESSO-COMP ACO",
+      "Description": null,
+      "Enabled": true
+    },
+    {
+      "Code": "03-PROD PROCESSO-FUNDIDO ACO",
+      "Description": null,
+      "Enabled": true
+    },
+    {
+      "Code": "03-PROD PROCESSO-MPL",
+      "Description": null,
+      "Enabled": true
+    },
+    {
+      "Code": "03-PROD PROCESSO-PLASTICOS",
+      "Description": null,
+      "Enabled": true
+    },
+    {
+      "Code": "03-PROD PROCESSO-SECADORES",
+      "Description": null,
+      "Enabled": true
+    }
+  ],
+  "ItemGroups": [
+    {
+      "Code": "00",
+      "Description": "MERCADORIA P REVENDA",
+      "Enabled": false
+    },
+    {
+      "Code": "01",
+      "Description": "MATÉRIA PRIMA",
+      "Enabled": false
+    },
+    {
+      "Code": "02",
+      "Description": "EMBALAGEM",
+      "Enabled": false
+    },
+    {
+      "Code": "03",
+      "Description": "PRODUTO EM PROCESSO",
+      "Enabled": true
+    },
+    {
+      "Code": "04",
+      "Description": "PRODUTO ACABADO",
+      "Enabled": false
+    },
+    {
+      "Code": "05",
+      "Description": "SUBPRODUTO",
+      "Enabled": false
+    },
+    {
+      "Code": "06",
+      "Description": "PRODUTO INTERMEDIÁRIO",
+      "Enabled": false
+    },
+    {
+      "Code": "07",
+      "Description": "MATERIAL DE USO E CONSUMO",
+      "Enabled": false
+    },
+    {
+      "Code": "08",
+      "Description": "ATIVO IMOBILIZADO",
+      "Enabled": false
+    },
+    {
+      "Code": "09",
+      "Description": "SERVIÇOS",
+      "Enabled": false
+    },
+    {
+      "Code": "10",
+      "Description": "OUT INSUMOS - INTANGÍVEL",
+      "Enabled": false
+    }
+  ],
+  "LineTypes": [
+    {
+      "Code": "Fornecimento vinculado",
+      "Description": "",
+      "Enabled": true
+    },
+    {
+      "Code": "Item",
+      "Description": "",
+      "Enabled": true
+    },
+    {
+      "Code": "Fornecedor",
+      "Description": "",
+      "Enabled": false
+    },
+    {
+      "Code": "Fantasma",
+      "Description": "",
+      "Enabled": true
+    }
+  ],
+  "ScrapOperations": [
+    {
+      "Code": "12",
+      "Description": "CORTE DE PERFIS / BARRAS",
+      "Enabled": true
+    }
+  ],
+  "ScrapByCategory": [
+    {
+      "Category": "ACO CARB CORTADAS SOB MEDIDA",
+      "Percent": null
+    },
+    {
+      "Category": "ACO CARB ESTRUTURAIS",
+      "Percent": null
+    },
+    {
+      "Category": "ACO CARB GALVANIZADAS",
+      "Percent": null
+    },
+    {
+      "Category": "ACO CARB LAMINADAS A FRIO",
+      "Percent": null
+    },
+    {
+      "Category": "ACO CARB QUALIDADE COMERCIAL",
+      "Percent": null
+    },
+    {
+      "Category": "ACO CARB RESISTENTES A CORROSAO",
+      "Percent": null
+    },
+    {
+      "Category": "ACO CARB RESISTENTES AO DESGASTE",
+      "Percent": null
+    },
+    {
+      "Category": "ACO INOXIDAVEL",
+      "Percent": null
+    },
+    {
+      "Category": "ACO PARA ESTAMPAGEM",
+      "Percent": null
+    },
+    {
+      "Category": "EXPANDIDAS",
+      "Percent": null
+    },
+    {
+      "Category": "HELICOIDAIS",
+      "Percent": null
+    },
+    {
+      "Category": "MECANICOS",
+      "Percent": null
+    },
+    {
+      "Category": "OUTRAS",
+      "Percent": null
+    },
+    {
+      "Category": "OUTROS PERFIS",
+      "Percent": null
+    },
+    {
+      "Category": "PISO",
+      "Percent": null
+    },
+    {
+      "Category": "PLACAS ANTIDESGASTE",
+      "Percent": null
+    },
+    {
+      "Category": "REDONDAS FORJADAS",
+      "Percent": null
+    },
+    {
+      "Category": "TRILHOS E ACESSORIOS",
+      "Percent": null
+    },
+    {
+      "Category": "BARRAS ROSCADAS",
+      "Percent": 10
+    },
+    {
+      "Category": "CANTONEIRAS",
+      "Percent": 10
+    },
+    {
+      "Category": "CHATAS",
+      "Percent": 10
+    },
+    {
+      "Category": "CONDUCAO",
+      "Percent": 10
+    },
+    {
+      "Category": "ESTRUTURAIS",
+      "Percent": 10
+    },
+    {
+      "Category": "I",
+      "Percent": 10
+    },
+    {
+      "Category": "INDUSTRIAIS",
+      "Percent": 10
+    },
+    {
+      "Category": "PRECISAO",
+      "Percent": 10
+    },
+    {
+      "Category": "QUADRADAS",
+      "Percent": 10
+    },
+    {
+      "Category": "REDONDAS LAMINADAS",
+      "Percent": 10
+    },
+    {
+      "Category": "REDONDAS TREFILADAS ACO CARB",
+      "Percent": 10
+    },
+    {
+      "Category": "REDONDAS TREFILADAS INOX",
+      "Percent": 10
+    },
+    {
+      "Category": "U",
+      "Percent": 10
+    },
+    {
+      "Category": "W - H - HP",
+      "Percent": 10
+    }
+  ],
+  "RoundDiameterLimitInches": 3,
+  "ThickPlateLimitMm": 25,
+  "WarehouseMatrix": [
+    {
+      "ParentWarehouse": "CD1",
+      "ChildWarehouse": "A01",
+      "Operation": 920,
+      "UseRawMaterialOperation": false,
+      "Finish": false,
+      "DefaultLineType": "Item"
+    },
+    {
+      "ParentWarehouse": "CD1",
+      "ChildWarehouse": "CD1",
+      "Operation": 930,
+      "UseRawMaterialOperation": false,
+      "Finish": true,
+      "DefaultLineType": "Fantasma"
+    },
+    {
+      "ParentWarehouse": "CD1",
+      "ChildWarehouse": "P04",
+      "Operation": null,
+      "UseRawMaterialOperation": true,
+      "Finish": true,
+      "DefaultLineType": "Item"
+    },
+    {
+      "ParentWarehouse": "MT1",
+      "ChildWarehouse": "A01",
+      "Operation": 940,
+      "UseRawMaterialOperation": false,
+      "Finish": false,
+      "DefaultLineType": "Item"
+    },
+    {
+      "ParentWarehouse": "MT1",
+      "ChildWarehouse": "CD1",
+      "Operation": 950,
+      "UseRawMaterialOperation": false,
+      "Finish": true,
+      "DefaultLineType": "Fantasma"
+    },
+    {
+      "ParentWarehouse": "MT1",
+      "ChildWarehouse": "MT1",
+      "Operation": 950,
+      "UseRawMaterialOperation": false,
+      "Finish": true,
+      "DefaultLineType": "Fantasma"
+    },
+    {
+      "ParentWarehouse": "MT1",
+      "ChildWarehouse": "P04",
+      "Operation": null,
+      "UseRawMaterialOperation": true,
+      "Finish": true,
+      "DefaultLineType": "Item"
+    },
+    {
+      "ParentWarehouse": "MT1",
+      "ChildWarehouse": "S01",
+      "Operation": 300,
+      "UseRawMaterialOperation": false,
+      "Finish": false,
+      "DefaultLineType": "Item"
+    },
+    {
+      "ParentWarehouse": "E01",
+      "ChildWarehouse": "A01",
+      "Operation": 960,
+      "UseRawMaterialOperation": false,
+      "Finish": false,
+      "DefaultLineType": "Item"
+    },
+    {
+      "ParentWarehouse": "E01",
+      "ChildWarehouse": "CD1",
+      "Operation": 290,
+      "UseRawMaterialOperation": false,
+      "Finish": true,
+      "DefaultLineType": "Fantasma"
+    },
+    {
+      "ParentWarehouse": "E01",
+      "ChildWarehouse": "MT1",
+      "Operation": 290,
+      "UseRawMaterialOperation": false,
+      "Finish": true,
+      "DefaultLineType": "Fantasma"
+    },
+    {
+      "ParentWarehouse": "E01",
+      "ChildWarehouse": "P04",
+      "Operation": null,
+      "UseRawMaterialOperation": true,
+      "Finish": true,
+      "DefaultLineType": "Item"
+    },
+    {
+      "ParentWarehouse": "E01",
+      "ChildWarehouse": "E01",
+      "Operation": 290,
+      "UseRawMaterialOperation": false,
+      "Finish": true,
+      "DefaultLineType": "Fantasma"
+    },
+    {
+      "ParentWarehouse": "E01",
+      "ChildWarehouse": "CD3",
+      "Operation": 500,
+      "UseRawMaterialOperation": false,
+      "Finish": true,
+      "DefaultLineType": "Item"
+    },
+    {
+      "ParentWarehouse": "E01",
+      "ChildWarehouse": "S01",
+      "Operation": 300,
+      "UseRawMaterialOperation": false,
+      "Finish": false,
+      "DefaultLineType": "Item"
+    },
+    {
+      "ParentWarehouse": "CD3",
+      "ChildWarehouse": "A01",
+      "Operation": 960,
+      "UseRawMaterialOperation": false,
+      "Finish": false,
+      "DefaultLineType": "Item"
+    },
+    {
+      "ParentWarehouse": "CD3",
+      "ChildWarehouse": "CD1",
+      "Operation": 290,
+      "UseRawMaterialOperation": false,
+      "Finish": true,
+      "DefaultLineType": "Fantasma"
+    },
+    {
+      "ParentWarehouse": "CD3",
+      "ChildWarehouse": "MT1",
+      "Operation": 290,
+      "UseRawMaterialOperation": false,
+      "Finish": true,
+      "DefaultLineType": "Fantasma"
+    },
+    {
+      "ParentWarehouse": "CD3",
+      "ChildWarehouse": "P04",
+      "Operation": null,
+      "UseRawMaterialOperation": true,
+      "Finish": true,
+      "DefaultLineType": "Item"
+    }
+  ],
+  "RawMaterialOperations": [
+    {
+      "MaterialType": "Plate",
+      "Operation": 10,
+      "NeverScrap": true
+    },
+    {
+      "MaterialType": "Bar",
+      "Operation": 12,
+      "NeverScrap": false
+    },
+    {
+      "MaterialType": "Profile",
+      "Operation": 12,
+      "NeverScrap": false
+    },
+    {
+      "MaterialType": "Tube",
+      "Operation": 12,
+      "NeverScrap": false
+    },
+    {
+      "MaterialType": "Plastic",
+      "Operation": 14,
+      "NeverScrap": false
+    },
+    {
+      "MaterialType": "CustomMade",
+      "Operation": 15,
+      "NeverScrap": false
+    }
+  ],
+  "RawMaterialWarehouse": "P04",
+  "CommercialWarehouse": "A01",
+  "LaborWarehouse": "S01",
+  "AllowedModelPrefix": "03-PROD PROCESSO",
+  "AllowedItemGroup": "03",
+  "OutsourcingKeywords": [
+    "USINAGEM",
+    "USIN",
+    "USI"
+  ],
+  "DiameterPattern": "[ØΦ]\\s*(?<v>\\d+(?:[.,\\s-]\\d+/\\d+|[.,]\\d+)?|\\d+/\\d+)\\s*(?:\"|''|POL)",
+  "ThicknessPattern": "(?:#|ESP\\.?)\\s*(?<v>\\d+(?:[.,]\\d+)?)\\s*MM",
+  "CodePrefix": "T0",
+  "Dmf": {
+    "Items": {},
+    "BomLines": {}
+  }
+}

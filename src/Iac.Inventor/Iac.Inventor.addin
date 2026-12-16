@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Manifesto do add-in (registro sem COM/regasm).
+  Copie este arquivo para:  %APPDATA%\Autodesk\Inventor 2024\Addins\
+  e ajuste <Assembly> para a pasta onde está o Iac.Inventor.dll.
+-->
+<Addin Type="Standard">
+  <ClassId>{6B3E7C1A-2F4D-4E8B-9A51-3C7D0E2B9F41}</ClassId>
+  <ClientId>{6B3E7C1A-2F4D-4E8B-9A51-3C7D0E2B9F41}</ClientId>
+  <DisplayName>IAC - Importador de Cadastro</DisplayName>
+  <Description>Gera códigos 03 e estruturas para o AX 2012 (planilhas DMF) a partir do desenho.</Description>
+  <Assembly>C:\IAC\Iac.Inventor.dll</Assembly>
+  <LoadOnStartUp>1</LoadOnStartUp>
+  <UserUnloadable>1</UserUnloadable>
+  <Hidden>0</Hidden>
+  <SupportedSoftwareVersionGreaterThan>23..</SupportedSoftwareVersionGreaterThan>
+  <DataVersion>1</DataVersion>
+  <UserInterfaceVersion>1</UserInterfaceVersion>
+</Addin>
