@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IAC – Importador de Cadastro | Melhoria 32430</title>
-<meta name="claude:search" content="Site de apresentação das melhorias de um importador de cadastro de estruturas de produto para o ERP. Traz contexto, fluxo atual e proposto, um protótipo interativo com grade de BOM, validações em vermelho e amarelo, sucata automática e telas de parametrização, e um catálogo pesquisável de requisitos e regras de negócio.">
-<meta name="description" content="Apresentação e protótipo interativo das melhorias do Importador de Cadastro (IAC) para o PCP.">
+<title>IAC – Importador de Cadastro | Projeto 32430</title>
+<meta name="claude:search" content="Site de apresentação de um novo importador de cadastro de estruturas de produto, um add-in de CAD que gera planilhas para o ERP. Traz contexto, fluxo sem e com o importador, arquitetura e situação da construção, um protótipo interativo com grade de BOM, validações em vermelho e amarelo, sucata automática e telas de parametrização, e um catálogo pesquisável de requisitos e regras de negócio.">
+<meta name="description" content="Apresentação, situação da construção e protótipo interativo do novo Importador de Cadastro (IAC) para o PCP.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,6 +16,7 @@
     <nav>
       <a href="#problema">Contexto</a>
       <a href="#fluxo">Fluxo</a>
+      <a href="#solucao">Solução</a>
       <a href="#simulador">Protótipo</a>
       <a href="#requisitos">Requisitos</a>
       <a href="#proximos">Próximos passos</a>
@@ -26,14 +27,14 @@
 <main>
 <section id="inicio" class="hero">
   <div class="wrap">
-    <p class="eyebrow">Tarefa 32430 · Melhoria · PCP</p>
-    <h1>Importador de Cadastro (IAC):<br>do desenho no Inventor à estrutura no AX, com menos retrabalho</h1>
-    <p class="lead">Proposta de evolução do importador que gera códigos e estruturas de produto para o
-      Microsoft Dynamics AX 2012. Menos ajustes manuais, regras de cadastro aplicadas pelo sistema e
-      exportação bloqueada quando houver inconsistência.</p>
+    <p class="eyebrow">Tarefa 32430 · Projeto novo · PCP</p>
+    <h1>Um novo Importador de Cadastro (IAC):<br>do desenho no Inventor à estrutura no AX</h1>
+    <p class="lead">O importador atual parou de funcionar. Estamos construindo um do zero: um add-in do
+      Autodesk Inventor, em C#, que lê o desenho, aplica as regras de cadastro do PCP e gera as planilhas
+      do DMF para o Microsoft Dynamics AX 2012. A exportação é bloqueada enquanto houver inconsistência.</p>
     <div class="hero-cta">
       <a class="btn primary" href="#simulador">Testar o protótipo</a>
-      <a class="btn ghost" href="#requisitos">Ver os 41 requisitos</a>
+      <a class="btn ghost" href="#solucao">Ver o que já está pronto</a>
     </div>
     <div class="stats">
       <div><b>20</b><span>requisitos funcionais</span></div>
@@ -46,29 +47,29 @@
 
 <section id="problema" class="band">
   <div class="wrap">
-    <h2>Por que melhorar</h2>
+    <h2>Por que um IAC novo</h2>
     <div class="grid3">
       <article class="card">
-        <h3>Hoje</h3>
-        <p>O IAC automatiza parte do cadastro, mas ainda depende da experiência do usuário para:</p>
+        <h3>Situação atual</h3>
+        <p>O importador existente <b>não funciona mais</b>. Sem ele, o cadastro depende do trabalho manual do usuário para:</p>
         <ul>
-          <li>criar códigos manualmente (ex.: códigos PI);</li>
-          <li>ajustar estruturas, desenhos, detalhamentos e posições;</li>
-          <li>corrigir planilhas DMF e estruturas direto no AX.</li>
+          <li>criar os códigos 03 um a um;</li>
+          <li>montar estruturas, desenhos, detalhamentos e posições;</li>
+          <li>preencher as planilhas do DMF e corrigir o resultado direto no AX.</li>
         </ul>
       </article>
       <article class="card">
-        <h3>Problemas recorrentes</h3>
+        <h3>Problemas que já existiam</h3>
         <ul>
           <li>Falha no reconhecimento de múltiplas folhas e posições;</li>
           <li>Recircularidade na estrutura (A → B → A);</li>
           <li>Sucata aplicada à mão, com risco de erro;</li>
           <li>Códigos duplicados para o mesmo desenho;</li>
-          <li>Cadastro manual de itens e estruturas no AX.</li>
+          <li>Regras de cadastro dependentes da experiência de quem cadastra.</li>
         </ul>
       </article>
       <article class="card accent">
-        <h3>O que a melhoria entrega</h3>
+        <h3>O que o novo IAC entrega</h3>
         <ul>
           <li><b>Parametrização</b> vinda do AX, sem desenvolvimento para habilitar registros;</li>
           <li><b>Regras automáticas</b>: descrição, posição, depósito, operação, sucata;</li>
@@ -83,22 +84,21 @@
 
 <section id="fluxo">
   <div class="wrap">
-    <h2>Fluxo operacional: atual × proposto</h2>
+    <h2>Fluxo operacional: sem importador × com o novo IAC</h2>
     <div class="flows">
       <div class="flow">
-        <h3>Atual</h3>
+        <h3>Hoje (sem importador)</h3>
         <ol class="steps">
           <li>Abre o desenho no Autodesk Inventor</li>
-          <li>Executa o Importador de Cadastro</li>
-          <li>IAC gera códigos e estruturas preliminares</li>
-          <li class="pain">Usuário corrige inconsistências manualmente</li>
-          <li>Gera planilhas Excel</li>
+          <li class="pain">Lê a lista de peças de cada folha manualmente</li>
+          <li class="pain">Cria códigos e decide posição, depósito, operação e sucata</li>
+          <li class="pain">Monta as planilhas Excel à mão</li>
           <li>Importa no AX via DMF</li>
           <li class="pain">Valida e corrige direto no AX</li>
         </ol>
       </div>
       <div class="flow new">
-        <h3>Proposto</h3>
+        <h3>Com o novo IAC</h3>
         <ol class="steps">
           <li>Abre o desenho no Autodesk Inventor</li>
           <li>Seleciona lista, depósito, modelo e grupo <small>(só registros habilitados – RF01)</small></li>
@@ -106,9 +106,53 @@
           <li>Aplica regras: códigos, descrição, posição, operação, sucata <small>(RF02, RF07, RF12, RF13, RN02)</small></li>
           <li>Sinaliza linhas: <span class="pill red">vermelho</span> bloqueia, <span class="pill yellow">amarelo</span> alerta <small>(RN10, RN11)</small></li>
           <li>Usuário resolve pendências no próprio IAC <small>(RF11, RF19, RF20)</small></li>
-          <li>Exporta ao AX só com a estrutura consistente <small>(seção 4)</small></li>
+          <li>Gera as planilhas do DMF só com a estrutura consistente <small>(seção 4)</small></li>
         </ol>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="solucao" class="band">
+  <div class="wrap">
+    <h2>Solução e situação da construção</h2>
+    <p class="muted">Código-fonte: <a href="https://github.com/wesleycosta97-sys/IAC-Importador-Cadastro">github.com/wesleycosta97-sys/IAC-Importador-Cadastro</a></p>
+    <div class="arch">
+      <article class="card">
+        <span class="st-badge ok">Pronto e testado</span>
+        <h3>Regras de cadastro</h3>
+        <p>Núcleo em C#, independente do Inventor. Contém todas as regras da especificação: códigos 03, descrição,
+          posição, matriz depósito × operação, sucata, recircularidade, bloqueados, chapas &gt; 25 mm, campos obrigatórios e RN21.</p>
+        <p class="small">34 testes automatizados, executados a cada alteração no GitHub.</p>
+      </article>
+      <article class="card">
+        <span class="st-badge ok">Pronto e testado</span>
+        <h3>Planilhas do DMF</h3>
+        <p>Gera dois arquivos Excel, um de itens novos (grupo 03) e outro de linhas de BOM, só quando não há linha vermelha.</p>
+        <p class="small">Cabeçalhos configuráveis; falta conferir com o DMF da empresa.</p>
+      </article>
+      <article class="card">
+        <span class="st-badge warn">Compilado, falta testar no Inventor</span>
+        <h3>Add-in do Inventor</h3>
+        <p>Botão na aba Ferramentas, leitura de todas as folhas e dos desenhos filhos (#), grade colorida,
+          correções (substituir, vincular, chapa, nível, mão de obra) e telas de parametrização.</p>
+        <p class="small">Precisa ser instalado e validado num desenho real.</p>
+      </article>
+      <article class="card">
+        <span class="st-badge ok">Pronto</span>
+        <h3>Linha de comando</h3>
+        <p>Roda as mesmas regras sem o Inventor, a partir de um CSV. Serve para o PCP homologar as regras antes do add-in.</p>
+      </article>
+      <article class="card">
+        <span class="st-badge warn">Depende da TI</span>
+        <h3>Dados do AX</h3>
+        <p>Primeira versão lê exportações CSV do AX: itens, ETCs, depósitos, modelos e grupos. Integração direta fica para uma fase seguinte.</p>
+      </article>
+      <article class="card">
+        <span class="st-badge todo">Pendente</span>
+        <h3>RN07 / RN08</h3>
+        <p>Códigos T para itens terceirizados, com e sem manufatura. Falta detalhar a regra na especificação.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -220,31 +264,32 @@
 
 <section id="proximos" class="band">
   <div class="wrap">
-    <h2>Próximos passos</h2>
+    <h2>Próximos passos até produção</h2>
     <div class="grid3">
       <article class="card">
-        <h3>1. Aprovação</h3>
+        <h3>1. Validar no Inventor</h3>
         <ul>
-          <li>Aceite da especificação pelo KeyUser e Master KeyUser.</li>
-          <li>Revisão do Marcio incorporada (RF01, RF03–RF20, RN21).</li>
+          <li>Compilar numa máquina com o Inventor e instalar o add-in.</li>
+          <li>Rodar em 3 a 5 desenhos reais (ex.: 72054701, 72267000, 71810341, 72094435).</li>
+          <li>Ajustar títulos de colunas da lista de peças e a detecção de detalhamento único.</li>
         </ul>
       </article>
       <article class="card">
         <h3>2. Definições com TI</h3>
         <ul>
-          <li>Padrão de leitura do <b>diâmetro em polegadas</b> na descrição (RF12 / RN06).</li>
-          <li>Padrão de leitura da <b>espessura de chapas</b> na descrição (RF19).</li>
-          <li>Anexar a <b>planilha de regras por tipo de material</b> (RN02).</li>
-          <li>Integração de leitura com AX (depósitos, modelos, ETC, códigos).</li>
+          <li>Exportações CSV do AX: itens, ETCs, depósitos, modelos e grupos.</li>
+          <li>Conferir os cabeçalhos das planilhas com o <b>DMF</b> configurado.</li>
+          <li>Padrão de leitura do <b>diâmetro em polegadas</b> e da <b>espessura</b> na descrição.</li>
+          <li>Numeração dos códigos 03 (sequência do AX ou do IAC).</li>
         </ul>
       </article>
       <article class="card">
-        <h3>3. Entregas sugeridas</h3>
+        <h3>3. Homologação e entrada</h3>
         <ol>
-          <li>Parametrização + validações (RF01, RF09, RF10, RF11, RF17).</li>
-          <li>Regras automáticas (RF02, RF07, RF12, RF13, RN02).</li>
-          <li>Leitura de desenho (RF06, RF18, RN12, RN18).</li>
-          <li>Edição e BOM nova (RF03, RF04, RF08, RF15, RF20, RN21).</li>
+          <li>Aceite da especificação pelo KeyUser e Master KeyUser.</li>
+          <li>Detalhar RN07 / RN08 (códigos T de terceirizados).</li>
+          <li>Importar no AX de teste via DMF e conferir itens e BOM.</li>
+          <li>Piloto com o PCP e liberação para produção.</li>
         </ol>
       </article>
     </div>
@@ -253,7 +298,7 @@
 </main>
 
 <footer>
-  <div class="wrap">Importador de Cadastro (IAC) · Melhoria 32430 · Protótipo de apresentação – dados ilustrativos, sem conexão com o AX.</div>
+  <div class="wrap">Importador de Cadastro (IAC) · Projeto 32430 · Protótipo de apresentação – dados ilustrativos, sem conexão com o AX.</div>
 </footer>
 
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
