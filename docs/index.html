@@ -6,13 +6,16 @@
 <title>IAC – Importador de Cadastro | Projeto 32430</title>
 <meta name="claude:search" content="Site de apresentação de um novo importador de cadastro de estruturas de produto, um add-in de CAD que gera planilhas para o ERP. Traz contexto, fluxo sem e com o importador, arquitetura e situação da construção, um protótipo interativo com grade de BOM, validações em vermelho e amarelo, sucata automática e telas de parametrização, e um catálogo pesquisável de requisitos e regras de negócio.">
 <meta name="description" content="Apresentação, situação da construção e protótipo interativo do novo Importador de Cadastro (IAC) para o PCP.">
+<meta name="theme-color" content="#1F1A17">
 <link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
 </head>
 <body>
 
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a class="brand" href="#inicio"><span class="logo">IAC</span> Importador de Cadastro</a>
+    <a class="brand" href="#inicio"><span class="logo">IAC</span> Importador de Cadastro <small>· TMSA · PCP</small></a>
+    <div class="top-right">
     <nav>
       <a href="#problema">Contexto</a>
       <a href="#fluxo">Fluxo</a>
@@ -21,6 +24,8 @@
       <a href="#requisitos">Requisitos</a>
       <a href="#proximos">Próximos passos</a>
     </nav>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema">Tema</button>
+    </div>
   </div>
 </header>
 

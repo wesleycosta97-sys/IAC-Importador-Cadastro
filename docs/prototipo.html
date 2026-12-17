@@ -6,38 +6,47 @@
 <title>Protótipo do IAC – Importador de Cadastro</title>
 <meta name="claude:search" content="Protótipo navegável de um importador de cadastro de estruturas de produto. Mostra uma grade de BOM com linhas em vermelho e amarelo, permite corrigir códigos, chapas e campos obrigatórios, ajustar a parametrização e gerar uma planilha Excel para importação no ERP.">
 <meta name="description" content="Protótipo interativo do Importador de Cadastro (IAC): valida a estrutura e gera a planilha Excel do DMF.">
+<meta name="theme-color" content="#1F1A17">
 <link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
 </head>
 <body>
 
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a class="brand" href="index.html"><span class="logo">IAC</span> Importador de Cadastro</a>
+    <a class="brand" href="index.html"><span class="logo">IAC</span> Importador de Cadastro <small>· TMSA · PCP</small></a>
+    <div class="top-right">
     <nav>
       <a href="index.html">← Apresentação</a>
       <a href="index.html#solucao">Solução</a>
       <a href="index.html#requisitos">Requisitos</a>
     </nav>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema">Tema</button>
+    </div>
   </div>
 </header>
 
 <main>
 <section id="simulador" class="proto">
-  <div class="wrap">
-    <div class="proto-head">
-      <div>
-        <h1>Protótipo do IAC</h1>
-        <p class="muted"><span id="proto-sub">Desenho de exemplo 72054701 – Vazador 1 parte curva (dados ilustrativos, sem conexão com o AX).</span> Corrija as linhas em vermelho e gere a planilha do DMF.</p>
+  <div class="proto-hero">
+    <div class="wrap">
+      <div class="proto-head">
+        <div>
+          <p class="eyebrow">Tarefa 32430 · Simulação no navegador</p>
+          <h1>Protótipo do IAC</h1>
+          <p><span id="proto-sub">Desenho de exemplo 72054701 – Vazador 1 parte curva (dados ilustrativos, sem conexão com o AX).</span> Corrija as linhas em vermelho e gere a planilha do DMF.</p>
+        </div>
       </div>
       <ol class="mini-steps">
-        <li>Escolha o <b>PDF do desenho</b> (ou use o exemplo)</li>
-        <li>Escolha depósito, modelo e situação da BOM</li>
-        <li>Resolva as linhas <span class="pill red">vermelhas</span></li>
-        <li>Valide os alertas <span class="pill yellow">amarelos</span></li>
-        <li>Clique em <b>Gerar planilha DMF</b></li>
+        <li><span>Escolha o <b>PDF do desenho</b> ou use o exemplo</span></li>
+        <li><span>Defina depósito, modelo e situação da BOM</span></li>
+        <li><span>Resolva as linhas <span class="pill red">vermelhas</span></span></li>
+        <li><span>Valide os alertas <span class="pill yellow">amarelos</span></span></li>
+        <li><span>Clique em <b>Gerar planilha DMF</b></span></li>
       </ol>
     </div>
-
+  </div>
+  <div class="wrap">
     <div class="tabs" role="tablist">
       <button class="tab active" data-tab="imp" role="tab">Importação</button>
       <button class="tab" data-tab="par" role="tab">Parametrização (RF01)</button>
@@ -45,13 +54,14 @@
 
     <div class="tabpane active" id="tab-imp">
       <div class="panel dropzone" id="dropzone">
+        <div class="dz-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 18v-6M9.5 14.5 12 12l2.5 2.5"/></svg></div>
         <div class="dz-text">
           <b>Desenho a importar</b>
           <span id="pdf-status" class="muted">Usando o <b>desenho de exemplo</b>. Para testar com um desenho seu, escolha o PDF.</span>
           <small class="muted">Arraste o PDF para cá ou use o botão. O arquivo é lido no seu navegador e não é enviado a nenhum servidor. Precisa ter texto selecionável (PDF exportado do Inventor).</small>
         </div>
         <div class="dz-acts">
-          <label class="btn primary file">📄 Escolher PDF do desenho<input type="file" id="c-pdf" accept=".pdf,application/pdf"></label>
+          <label class="btn primary file">Escolher PDF do desenho<input type="file" id="c-pdf" accept=".pdf,application/pdf"></label>
           <button class="btn" id="b-lido" hidden>Ver o que foi lido</button>
         </div>
       </div>
