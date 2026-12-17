@@ -34,7 +34,7 @@
   <div class="wrap">
     <p class="eyebrow">Tarefa 32430 · Projeto novo · PCP</p>
     <h1>Um novo Importador de Cadastro (IAC):<br>do desenho no Inventor à estrutura no AX</h1>
-    <p class="lead">O importador atual parou de funcionar. Estamos construindo um do zero: um add-in do
+    <p class="lead">O importador atual será descontinuado. Para substituí-lo, estamos construindo um novo do zero: um add-in do
       Autodesk Inventor, em C#, que lê o desenho, aplica as regras de cadastro do PCP e gera as planilhas
       do DMF para o Microsoft Dynamics AX 2012. A exportação é bloqueada enquanto houver inconsistência.</p>
     <div class="hero-cta">
@@ -56,15 +56,16 @@
     <div class="grid3">
       <article class="card">
         <h3>Situação atual</h3>
-        <p>O importador existente <b>não funciona mais</b>. Sem ele, o cadastro depende do trabalho manual do usuário para:</p>
+        <p>O importador existente ainda funciona, mas <b>será descontinuado</b>. Sem um substituto, o cadastro passaria a depender do trabalho manual do usuário para:</p>
         <ul>
           <li>criar os códigos 03 um a um;</li>
           <li>montar estruturas, desenhos, detalhamentos e posições;</li>
           <li>preencher as planilhas do DMF e corrigir o resultado direto no AX.</li>
         </ul>
+        <p>O novo IAC precisa estar pronto e homologado antes do desligamento do atual.</p>
       </article>
       <article class="card">
-        <h3>Problemas que já existiam</h3>
+        <h3>Limitações do importador atual</h3>
         <ul>
           <li>Falha no reconhecimento de múltiplas folhas e posições;</li>
           <li>Recircularidade na estrutura (A → B → A);</li>
@@ -89,17 +90,17 @@
 
 <section id="fluxo">
   <div class="wrap">
-    <h2>Fluxo operacional: sem importador × com o novo IAC</h2>
+    <h2>Fluxo operacional: importador atual × novo IAC</h2>
     <div class="flows">
       <div class="flow">
-        <h3>Hoje (sem importador)</h3>
+        <h3>Hoje (importador atual, a ser descontinuado)</h3>
         <ol class="steps">
           <li>Abre o desenho no Autodesk Inventor</li>
-          <li class="pain">Lê a lista de peças de cada folha manualmente</li>
-          <li class="pain">Cria códigos e decide posição, depósito, operação e sucata</li>
-          <li class="pain">Monta as planilhas Excel à mão</li>
+          <li>Roda o importador atual</li>
+          <li class="pain">Confere folhas e posições que não foram reconhecidas</li>
+          <li class="pain">Aplica sucata e decide depósito e operação à mão</li>
           <li>Importa no AX via DMF</li>
-          <li class="pain">Valida e corrige direto no AX</li>
+          <li class="pain">Recircularidade e códigos duplicados só aparecem no AX, onde são corrigidos</li>
         </ol>
       </div>
       <div class="flow new">
@@ -231,7 +232,8 @@
           <li>Aceite da especificação pelo KeyUser e Master KeyUser.</li>
           <li>Detalhar RN07 / RN08 (códigos T de terceirizados).</li>
           <li>Importar no AX de teste via DMF e conferir itens e BOM.</li>
-          <li>Piloto com o PCP e liberação para produção.</li>
+          <li>Piloto com o PCP, usando o importador atual em paralelo para comparar.</li>
+          <li>Liberação para produção e descontinuação do importador atual.</li>
         </ol>
       </article>
     </div>
