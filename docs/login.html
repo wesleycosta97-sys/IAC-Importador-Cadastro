@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar – IAC Importador de Cadastro</title>
+<meta name="description" content="Tela de entrada do protótipo do Importador de Cadastro (IAC).">
+<meta name="theme-color" content="#1F1A17">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+<style>
+  body { min-height: 100vh; }
+  .login { display: grid; grid-template-columns: 1.15fr 1fr; min-height: 100vh; }
+
+  /* Painel da marca */
+  .side { position: relative; overflow: hidden; color: #fff; padding: 56px clamp(28px, 6vw, 96px); display: flex; flex-direction: column; justify-content: center;
+    background:
+      radial-gradient(520px 420px at 78% 18%, rgba(255,160,70,.55), transparent 65%),
+      radial-gradient(560px 480px at 30% 88%, rgba(240,110,30,.55), transparent 65%),
+      linear-gradient(135deg, #3b1606 0%, #6e2a08 35%, #b04a0c 70%, #e8650f 100%); }
+  .side::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size: 40px 40px; mask-image: linear-gradient(180deg, #000 30%, rgba(0,0,0,.5)); }
+  .side > * { position: relative; }
+  .mark { width: 104px; height: 104px; border-radius: 24px; background: #fbf7f3; display: grid; place-items: center; box-shadow: 0 18px 40px rgba(0,0,0,.28); margin-bottom: 34px; }
+  .side h1 { font-size: clamp(48px, 6vw, 72px); letter-spacing: -2px; margin: 0 0 6px; line-height: 1; }
+  .side .sub { font-size: 15px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #ffd2a8; margin: 0 0 18px; }
+  .side .lead { font-size: 21px; line-height: 1.5; max-width: 620px; color: #fbe9dc; margin: 0 0 34px; }
+  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .checks li { display: flex; gap: 12px; align-items: center; font-size: 18px; color: #fff3ea; }
+  .checks svg { flex: none; color: #ffc48a; }
+  .side .foot { position: absolute; left: clamp(28px, 6vw, 96px); bottom: 32px; font-size: 14px; color: rgba(255,235,220,.7); }
+
+  /* Formulário */
+  .main { position: relative; background: var(--panel); display: grid; place-items: center; padding: 48px 24px; }
+  .main .theme-toggle { position: absolute; top: 20px; right: 20px; background: var(--panel-2); color: var(--ink); border-color: var(--line-2); }
+  .box { width: 100%; max-width: 500px; }
+  .box h2 { font-size: 34px; margin: 0 0 8px; }
+  .box h2::after { display: none; }
+  .box > p { color: var(--muted); font-size: 17px; margin: 0 0 34px; }
+  .field { position: relative; margin-bottom: 20px; }
+  .field svg.lead-ico { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+  .field input { width: 100%; height: 66px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--ink); font: inherit; font-size: 17px; padding: 0 56px 0 56px; transition: border-color .15s, box-shadow .15s, background .15s; }
+  .field input::placeholder { color: var(--muted); }
+  .field input:focus { outline: none; border-color: var(--brand); background: var(--panel); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 20%, transparent); }
+  .field.bad input { border-color: var(--red-b); }
+  .field .err { display: none; color: var(--red-ink); font-size: 13px; margin: 6px 4px 0; }
+  .field.bad .err { display: block; }
+  .eye { position: absolute; right: 12px; top: 33px; transform: translateY(-50%); border: none; background: none; color: var(--muted); cursor: pointer; padding: 8px; border-radius: 8px; }
+  .eye:hover { color: var(--brand-ink); }
+  .go { width: 100%; height: 66px; border: none; border-radius: 14px; margin-top: 6px; font: inherit; font-size: 19px; font-weight: 700; color: #fff; cursor: pointer;
+    background: linear-gradient(90deg, #e2580f, #f58a2a); box-shadow: 0 12px 28px rgba(230,100,20,.35); transition: transform .08s, box-shadow .15s, filter .15s; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+  .go:hover { filter: brightness(1.05); box-shadow: 0 14px 32px rgba(230,100,20,.45); }
+  .go:active { transform: translateY(1px); }
+  .go:disabled { cursor: wait; filter: saturate(.7); }
+  .spin { width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,.45); border-top-color: #fff; border-radius: 50%; animation: r .7s linear infinite; }
+  @keyframes r { to { transform: rotate(360deg); } }
+  .links { display: flex; justify-content: space-between; margin-top: 30px; gap: 12px; flex-wrap: wrap; }
+  .links button { border: none; background: none; padding: 0; font: inherit; font-size: 17px; font-weight: 500; color: var(--brand-ink); cursor: pointer; }
+  .links button:hover { text-decoration: underline; }
+  .note { margin-top: 22px; font-size: 14px; color: var(--ink-2); background: var(--brand-l); border: 1px solid var(--brand-line); border-radius: 10px; padding: 10px 14px; display: none; }
+  .note.on { display: block; }
+  .box .demo { margin: 26px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
+  .box .copy { margin: 36px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .login { grid-template-columns: 1fr; }
+    .side { padding: 40px 24px 64px; }
+    .mark { width: 72px; height: 72px; border-radius: 18px; margin-bottom: 20px; }
+    .mark svg { width: 44px; height: 44px; }
+    .side .lead { font-size: 17px; margin-bottom: 22px; }
+    .checks li { font-size: 15px; }
+    .side .foot { bottom: 20px; left: 24px; font-size: 12px; }
+    .main { padding: 64px 20px 40px; }
+    .box h2 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="login">
+  <aside class="side">
+    <div class="mark" aria-hidden="true">
+      <!-- Camadas empilhadas: a estrutura (BOM) montada a partir do desenho -->
+      <svg width="62" height="62" viewBox="0 0 64 64" fill="none" stroke="#7a2e06" stroke-width="2.2" stroke-linejoin="round">
+        <path d="M32 6 58 19 32 32 6 19Z" fill="#f7a24a"/>
+        <path d="M6 31 32 44 58 31" fill="none" stroke="#e8650f" stroke-width="5" stroke-linecap="round"/>
+        <path d="M6 43 32 56 58 43" fill="none" stroke="#c4520b" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1>IAC</h1>
+    <p class="sub">Importador de Cadastro</p>
+    <p class="lead">Do desenho no Inventor à estrutura no AX, com as regras de cadastro do PCP em um só lugar.</p>
+    <ul class="checks">
+      <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.1V12a9 9 0 1 1-5.3-8.2"/><path d="m21 4-9 9.01-3-3"/></svg>Leitura do desenho pelo Inventor ou em PDF</li>
+      <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.1V12a9 9 0 1 1-5.3-8.2"/><path d="m21 4-9 9.01-3-3"/></svg>Códigos, sucata e operações aplicados automaticamente</li>
+      <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.1V12a9 9 0 1 1-5.3-8.2"/><path d="m21 4-9 9.01-3-3"/></svg>Planilha do DMF só com a estrutura consistente</li>
+    </ul>
+    <p class="foot">© TMSA - Tecnologia em Movimentação</p>
+  </aside>
+
+  <main class="main">
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema">Tema</button>
+    <form class="box" id="f" novalidate>
+      <h2>Bem-vindo de volta</h2>
+      <p>Entre com suas credenciais para acessar o IAC.</p>
+
+      <div class="field" id="fe">
+        <svg class="lead-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <input type="email" id="email" placeholder="E-mail" autocomplete="off" aria-label="E-mail">
+        <p class="err">Informe um e-mail válido.</p>
+      </div>
+      <div class="field" id="fp">
+        <svg class="lead-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <input type="password" id="senha" placeholder="Senha" autocomplete="off" aria-label="Senha">
+        <button type="button" class="eye" id="eye" aria-label="Mostrar senha"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        <p class="err">Informe a senha.</p>
+      </div>
+
+      <button class="go" id="go" type="submit">Entrar</button>
+
+      <div class="links">
+        <button type="button" data-note="acesso">Solicitar acesso</button>
+        <button type="button" data-note="senha">Esqueci minha senha</button>
+      </div>
+      <div class="note" id="note" role="status"></div>
+
+      <p class="demo">Protótipo: qualquer e-mail e senha entram. Nada é enviado nem guardado.</p>
+      <p class="copy">© TMSA - 2026</p>
+    </form>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var NOTES = {
+    acesso: "No IAC definitivo, o acesso será liberado pela TI conforme o perfil (PCP, Engenharia, KeyUser). Fale com o responsável pelo projeto.",
+    senha: "No IAC definitivo, a senha será a mesma da rede da TMSA. Para trocá-la, procure o suporte de TI."
+  };
+  document.querySelectorAll("[data-note]").forEach(function (b) {
+    b.addEventListener("click", function () { var n = $("#note"); n.textContent = NOTES[b.dataset.note]; n.classList.add("on"); });
+  });
+  $("#eye").addEventListener("click", function () {
+    var i = $("#senha"), show = i.type === "password";
+    i.type = show ? "text" : "password";
+    this.setAttribute("aria-label", show ? "Ocultar senha" : "Mostrar senha");
+  });
+  ["#email", "#senha"].forEach(function (s) { $(s).addEventListener("input", function () { this.closest(".field").classList.remove("bad"); }); });
+  $("#f").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var okE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#email").value.trim());
+    var okP = $("#senha").value.length > 0;
+    $("#fe").classList.toggle("bad", !okE);
+    $("#fp").classList.toggle("bad", !okP);
+    if (!okE) return $("#email").focus();
+    if (!okP) return $("#senha").focus();
+    // Protótipo: não há servidor de autenticação. Os campos são apagados e nada sai do navegador.
+    $("#email").value = ""; $("#senha").value = "";
+    var go = $("#go"); go.disabled = true; go.innerHTML = '<span class="spin"></span>Entrando…';
+    setTimeout(function () { location.href = "prototipo.html"; }, 700);
+  });
+})();
+</script>
+</body>
+</html>
