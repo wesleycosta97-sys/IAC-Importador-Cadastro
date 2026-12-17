@@ -52,6 +52,7 @@
 
   // ---------------- Processamento do desenho ----------------
   function processar(base) {
+    if (S.empty && !base) { render(); return; }
     const src = base || clone(S.base || D.estrutura);
     S.seq = 230970;
     S.rows = src.map((r) => Object.assign({ escopo: true, etc: "", validado: false, manual: {}, codMode: "auto" }, r));
@@ -202,6 +203,14 @@
   }
 
   function render() {
+    if (S.empty) {
+      $("#grid tbody").innerHTML = `<tr class="empty"><td colspan="18"><div class="empty-state"><b>Nenhum desenho carregado</b><span>Escolha o PDF do desenho no quadro acima ou use o desenho de exemplo.</span></div></td></tr>`;
+      $("#counters").innerHTML = `<span>0 linhas</span>`;
+      ["#b-nivel", "#b-mo", "#b-proc", "#b-exp"].forEach((x) => ($(x).disabled = true));
+      $("#bom-banner").className = "banner hidden";
+      return;
+    }
+    ["#b-proc", "#b-exp"].forEach((x) => ($(x).disabled = false));
     derive();
     validate();
     const ed = editable();
@@ -406,6 +415,7 @@
 
   // RN21 – nova versão de BOM: pergunta em cascata
   async function novaVersao() {
+    if (S.empty) { render(); return; }
     const base = clone(S.base || D.estrutura);
     const yes = await modal("Nova versão de BOM (RN21)", `<p>Deseja copiar a BOM da versão anterior de <b>${ROOT_EXISTING}</b>?</p>`,
       [{ label: "Não", value: false }, { label: "Sim", cls: "primary", value: true }]);
@@ -583,11 +593,14 @@
   }
 
   function renderLists(sel) {
-    $("#c-lista").innerHTML = lists.map((l) => `<option value="${esc(l.key)}" ${l.key === sel ? "selected" : ""}>${esc(l.label)}</option>`).join("");
+    $("#c-lista").innerHTML = (S.empty ? `<option value="" selected>— nenhum desenho —</option>` : "") + lists.map((l) => `<option value="${esc(l.key)}" ${l.key === sel ? "selected" : ""}>${esc(l.label)}</option>`).join("");
   }
 
   function useList(key) {
     const l = lists.find((x) => x.key === key) || SAMPLE;
+    S.empty = false;
+    $("#b-limpar").hidden = false;
+    $("#b-exemplo").hidden = true;
     S.base = l.rows ? clone(l.rows) : null;
     S.lista = l;
     $("#proto-sub").textContent = l.text;
@@ -630,6 +643,23 @@
     }
   }
 
+  async function clearImport() {
+    const n = lists.length - 1;
+    const ok = await modal("Limpar importação", `<p>A grade será esvaziada${n ? ` e ${n === 1 ? "o PDF importado será removido" : `os ${n} PDFs importados serão removidos`} da lista` : ""}.</p><p>As correções feitas na grade (vínculos, validações, níveis incluídos) serão perdidas. A parametrização não muda.</p>`,
+      [{ label: "Cancelar", value: false }, { label: "Limpar", cls: "primary", value: true }]);
+    if (!ok) return;
+    lists.splice(1);
+    Object.assign(S, { empty: true, rows: [], base: null, lista: null, copyNote: "" });
+    $("#c-pdf").value = "";
+    $("#proto-sub").textContent = "Nenhum desenho carregado.";
+    $("#pdf-status").innerHTML = "Nenhum desenho carregado. Escolha o PDF do desenho ou use o exemplo.";
+    $("#b-lido").hidden = true;
+    $("#b-limpar").hidden = true;
+    $("#b-exemplo").hidden = false;
+    renderLists("");
+    render();
+  }
+
   function showRead() {
     const l = S.lista; if (!l || !l.pdf) return;
     const cols = ["pos", "emb", "desc", "qt", "dim", "des", "cod", "sheet"];
@@ -640,9 +670,11 @@
         .map((r) => `<tr>${cols.map((c) => `<td>${esc(r[c] || "")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
   }
 
-  $("#c-lista").onchange = (e) => useList(e.target.value);
+  $("#c-lista").onchange = (e) => { if (e.target.value) useList(e.target.value); };
   $("#c-pdf").onchange = (e) => { importPdf(e.target.files[0]); e.target.value = ""; };
   $("#b-lido").onclick = showRead;
+  $("#b-limpar").onclick = clearImport;
+  $("#b-exemplo").onclick = () => useList(SAMPLE.key);
   const dz = $("#dropzone");
   ["dragenter", "dragover"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add("over"); }));
   ["dragleave", "drop"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove("over"); }));

@@ -290,3 +290,8 @@ footer { padding: 28px 0; color: var(--muted); font-size: 13px; border-top: 1px 
 .btn.file { position: relative; overflow: hidden; cursor: pointer; }
 .btn.file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
 #pdf-status .c-red { color: var(--red-ink); font-weight: 600; } #pdf-status .c-ok { color: var(--green); }
+
+.btn.danger:hover:not(:disabled) { border-color: var(--red-b); color: var(--red-b); }
+table.grid tr.empty td { padding: 0; border: none; }
+.empty-state { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 48px 16px; color: var(--muted); text-align: center; white-space: normal; }
+.empty-state b { color: var(--ink); font-size: 15px; }
